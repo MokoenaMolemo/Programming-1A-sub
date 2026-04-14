@@ -7,10 +7,6 @@ package com.mycompany.registrationloginapp;
 
 import java.util.Scanner;
 
-/**
- * Main entry point for the Registration and Login application.
- * Displays a menu and routes the user to the correct feature.
- */
 public class Main {
 
     static Scanner scanner = new Scanner(System.in);
@@ -52,9 +48,9 @@ public class Main {
         scanner.close();
     }
 
-    // ─────────────────────────────────────────────────────────────
+
     // Prints the main menu
-    // ─────────────────────────────────────────────────────────────
+
     private static void printMenu() {
 
         System.out.println("1. Register");
@@ -63,9 +59,7 @@ public class Main {
 
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // Registration Window with Real-time Validation
-    // ─────────────────────────────────────────────────────────────
+
     private static void showRegistrationWindow() {
         System.out.println("\n=== REGISTRATION ===");
         System.out.println();
@@ -74,11 +68,10 @@ public class Main {
         System.out.print("First Name      : ");
         String firstName = scanner.nextLine();
 
-        // Get Last Name (no validation needed)
+     
         System.out.print("Last Name       : ");
         String lastName = scanner.nextLine();
 
-        // Get and validate Username immediately
         String username = "";
         boolean validUsername = false;
         do {
@@ -92,7 +85,7 @@ public class Main {
                     validUsername = true;
                 }
             } else {
-                // Create temporary Login object for validation if currentUser is null
+           
                 Login tempLogin = new Login();
                 if (tempLogin.checkUserName(username)) {
                     System.out.println("Username successfully captured.");
@@ -143,9 +136,9 @@ public class Main {
         System.out.println("Your account has been created.\n");
     }
 
-    // ─────────────────────────────────────────────────────────────
+
     // Login Window
-    // ─────────────────────────────────────────────────────────────
+
     private static void showLoginWindow() {
         System.out.println("\n=== LOGIN ===");
         System.out.println();
@@ -164,7 +157,7 @@ public class Main {
 
         do {
             if (attempts > 0) {
-                System.out.println("\n⚠️  Invalid credentials. Attempts remaining: " + (MAX_ATTEMPTS - attempts));
+                System.out.println("\n  Invalid credentials. Attempts remaining: " + (MAX_ATTEMPTS - attempts));
             }
             
             System.out.print("Username : ");
@@ -176,7 +169,7 @@ public class Main {
             if (currentUser.loginUser(loginUsername, loginPassword)) {
                 loginSuccess = true;
                 String status = currentUser.returnLoginStatus(loginUsername, loginPassword);
-                System.out.println("\n✅ " + status + "\n");
+                System.out.println("\n " + status + "\n");
             } else {
                 attempts++;
                 if (attempts >= MAX_ATTEMPTS) {
