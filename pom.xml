@@ -86,7 +86,7 @@
                     <consoleOutputReporter>
                         <disable>false</disable>
                     </consoleOutputReporter>
-                    <!-- Include all test classes -->
+                    <!-- Includes all test classes -->
                     <includes>
                         <include>**/*Test.java</include>
                     </includes>
